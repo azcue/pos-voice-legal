@@ -72,7 +72,7 @@
 
 <main>
 
-  <p><strong>Fecha de vigencia:</strong> 7 de julio de 2026</p>
+  <p><strong>Fecha de vigencia:</strong> 24 de diciembre de 2026</p>
 
   <p>
     Esta Política de Privacidad describe cómo <strong>POS Voz</strong>
@@ -80,6 +80,26 @@
     utilizas la aplicación <strong>POS Voz</strong> ("la Aplicación") en dispositivos Android.
     Al usar la Aplicación, aceptas las prácticas descritas aquí.
   </p>
+  <div class="highlight">
+    La Aplicación funciona sin cuenta y sin enviar los datos de tu negocio a
+    ningún servidor. Las secciones sobre cuenta, nube y suscripciones aplican
+    <strong>únicamente si contratas un plan de pago</strong> — todo lo demás
+    sigue funcionando igual sin cuenta.
+  </div>
+  <p>
+    Esta política funciona como <strong>aviso de privacidad integral</strong> conforme a
+    la Ley Federal de Protección de Datos Personales en Posesión de los Particulares
+    (LFPDPPP) de México, publicada en el Diario Oficial de la Federación el 20 de marzo
+    de 2025.
+  </p>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <h2>Responsable del tratamiento</h2>
+  <ul>
+    <li><strong>Responsable:</strong> Víctor Castro Azcue (persona física)</li>
+    <li><strong>Domicilio:</strong> [PENDIENTE: calle, número, colonia, código postal, municipio o alcaldía, estado], México</li>
+    <li><strong>Correo de contacto y de privacidad:</strong> <a href="mailto:azcuedev@gmail.com">azcuedev@gmail.com</a></li>
+  </ul>
 
   <!-- ═══════════════════════════════════════════════════ -->
   <h2>1. Información que recopilamos</h2>
@@ -103,15 +123,67 @@
 
   <h3>1.2 Datos de la tienda</h3>
   <p>
-    Los datos de productos, precios, ventas e inventario se almacenan
-    <strong>únicamente en la base de datos local</strong> (SQLite) del dispositivo.
-    Estos datos no se transmiten a ningún servidor. La sincronización en la nube
-    está planeada para una fase futura de la Aplicación y, cuando esté disponible,
-    será opcional y se anunciará una actualización de esta política antes de
-    activarse.
+    Los datos de productos, precios, ventas e inventario se almacenan en la
+    base de datos local (SQLite) del dispositivo. <strong>Sin un plan de pago,
+    estos datos no se transmiten a ningún servidor.</strong>
+  </p>
+  <p>
+    Si contratas un plan de pago y activas el respaldo en la nube, se sube a
+    servidores de <strong>Google Firebase</strong> únicamente la información de
+    tus <strong>productos</strong>: nombre, presentaciones, precios, alias y
+    existencias (hasta el límite de productos de tu plan). Tu respaldo personal
+    incluye además el <strong>costo de compra</strong> de cada producto y solo
+    tú puedes leerlo; la copia que ven los usuarios que invites <strong>no lo
+    incluye</strong>. El respaldo permite recuperar tus productos si
+    cambias de teléfono y compartirlos con los usuarios que tú invites.
+  </p>
+  <p>
+    <strong>Respaldo de ventas (planes de pago):</strong> cada noche se sube una
+    copia <strong>cifrada</strong> de las ventas de ese día (fecha, importes,
+    productos vendidos, cantidades y precios) a Google Firebase. Se cifra en tu
+    teléfono con AES-256 antes de enviarse, usando una clave propia de tu cuenta
+    que solo tu sesión puede leer, para que puedas recuperar tus ventas en un
+    teléfono nuevo con solo iniciar sesión. Se conservan los
+    <strong>últimos 3 meses</strong>; lo más antiguo se borra automáticamente.
+    Los usuarios que invites no tienen acceso a tus ventas. Sin plan de pago, el
+    historial de ventas permanece solo en tu dispositivo.
   </p>
 
-  <h3>1.3 Reportes de errores (solo versiones de prueba)</h3>
+  <h3>1.3 Cuenta y suscripciones (solo planes de pago)</h3>
+  <p>
+    Para contratar un plan de pago se requiere una cuenta con tu
+    <strong>cuenta de Google</strong>. Inicias sesión con "Continuar con Google"
+    (Firebase Authentication de Google); no manejamos tu contraseña de Google. Firebase
+    Authentication conserva el nombre y la foto de perfil que tu cuenta de Google
+    comparte al iniciar sesión; no los usamos para otra cosa.
+    Guardamos tu correo, un identificador de usuario, el rol de tu cuenta y el
+    estado de tu plan. Para permitir <strong>una sola sesión activa por cuenta</strong>
+    (si entras en otro teléfono, se cierra el anterior) guardamos un identificador
+    aleatorio de la instalación de la Aplicación (no es tu número de serie ni tu
+    publicidad ID), la fecha del último inicio de sesión y el identificador de esa
+    sesión.
+  </p>
+  <ul>
+    <li>
+      <strong>Pagos:</strong> los cobros los procesa <strong>Google Play</strong>.
+      Nosotros nunca vemos ni almacenamos datos de tu tarjeta o forma de pago.
+    </li>
+    <li>
+      <strong>RevenueCat:</strong> usamos RevenueCat para administrar el estado
+      de tu suscripción. RevenueCat recibe un identificador de tu cuenta, el
+      plan contratado y su fecha de renovación/expiración, conforme a la
+      <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">
+        Política de Privacidad de RevenueCat</a>.
+    </li>
+    <li>
+      <strong>Usuarios invitados:</strong> si compartes tu tienda con tu equipo,
+      guardamos el correo de cada persona invitada, los permisos de pantalla que
+      le asignes y el estado de su invitación. El invitado solo accede mientras
+      tú lo mantengas en tu lista; al quitarlo, pierde el acceso.
+    </li>
+  </ul>
+
+  <h3>1.4 Reportes de errores (solo versiones de prueba)</h3>
   <p>
     En compilaciones internas de desarrollo/beta (nunca en la versión publicada
     en la tienda), la Aplicación puede enviar automáticamente un reporte técnico
@@ -122,7 +194,7 @@
     de la Aplicación.
   </p>
 
-  <h3>1.4 Datos recopilados por terceros (publicidad)</h3>
+  <h3>1.5 Datos recopilados por terceros (publicidad)</h3>
   <p>
     La Aplicación utiliza <strong>Google AdMob</strong> para mostrar anuncios.
     AdMob puede recopilar:
@@ -142,12 +214,89 @@
     CCPA antes de cargar anuncios personalizados.
   </p>
 
+  <h3>1.5 Uso de inteligencia artificial</h3>
+  <p>
+    La Aplicación usa inteligencia artificial para interpretar tus comandos de voz
+    (por ejemplo, entender qué producto y qué cantidad mencionaste):
+  </p>
+  <ul>
+    <li>
+      <strong>Reconocimiento de voz:</strong> convertir tu voz a texto usa modelos de
+      inteligencia artificial de Google (en línea) o del propio dispositivo (sin
+      conexión), como se describe en la sección 1.1.
+    </li>
+    <li>
+      <strong>IA local en tu dispositivo (Cactus Needle):</strong> cuando las reglas
+      locales no están seguras de qué quisiste decir en un comando de voz, la
+      Aplicación utiliza un modelo de inteligencia artificial compacto incluido
+      dentro de la propia app que se ejecuta <strong>100% de forma local en tu
+      teléfono</strong>, sin conexión a internet y <strong>sin enviar texto, audio,
+      inventario, precios ni ventas a ningún servidor</strong>. Está disponible
+      tanto en el plan gratuito como en planes de pago.
+    </li>
+    <li>
+      <strong>IA en la nube (solo planes de pago, opcional):</strong> si tienes un plan de pago
+      y has iniciado sesión, únicamente si la IA local no está disponible en tu dispositivo
+      y la Aplicación no está segura de qué quisiste decir con un comando, envía
+      <strong>únicamente el texto transcrito</strong> de ese comando (no el audio) a nuestro
+      servidor, que lo procesa con <strong>Google Gemini</strong> para identificar qué
+      producto, cantidad o acción mencionaste. No se envían tu inventario, precios, ventas
+      ni datos de clientes. El servidor no guarda el texto del comando; solo guarda, por
+      cuenta y por mes, cuántas peticiones se hicieron y cuántos tokens consumieron, para
+      aplicar el límite de tu plan. Según los términos de la API de pago de Gemini, Google
+      no usa estos mensajes para mejorar sus productos. Esta función viene
+      <strong>apagada</strong> y solo se activa si tú la aceptas en Configuración →
+      <em>IA en la nube</em> (verás un aviso antes); puedes apagarla cuando quieras. Sin
+      ella, sin conexión o con plan gratuito, los comandos se interpretan localmente en tu
+      dispositivo mediante reglas y el modelo de IA local integrado, sin enviar datos fuera
+      del teléfono. Si en un comando mencionas el nombre de una persona, ese texto se envía
+      junto con el resto del comando.
+    </li>
+  </ul>
+  <div class="highlight">
+    Las respuestas de la inteligencia artificial pueden contener errores (por
+    ejemplo, entender mal un producto o una cantidad). Revisa el carrito, los
+    precios y los montos de pago antes de confirmar una venta.
+  </div>
+
+  <h3>1.6 Datos sensibles y tecnologías de rastreo</h3>
+  <p>
+    La Aplicación <strong>no trata datos personales sensibles</strong>. Tu voz se usa
+    únicamente para convertir comandos a texto; no se usa para identificarte ni se
+    generan huellas o perfiles biométricos de voz.
+  </p>
+  <p>
+    La Aplicación no usa cookies, web beacons ni tecnologías de rastreo propias.
+    Google AdMob, como servicio de terceros, usa el identificador de publicidad del
+    dispositivo según se describe en la sección 1.4; puedes limitarlo como se indica
+    en la sección 7.
+  </p>
+
   <!-- ═══════════════════════════════════════════════════ -->
   <h2>2. Cómo usamos la información</h2>
+  <h3>2.1 Finalidades necesarias</h3>
+  <p>Son indispensables para que la Aplicación funcione:</p>
   <ul>
     <li>Procesar comandos de voz (en línea u offline, según tu configuración) para consultar precios, registrar ventas y administrar inventario.</li>
     <li>Guardar el historial de ventas y datos de productos localmente en tu dispositivo.</li>
-    <li>Mostrar anuncios relevantes a través de Google AdMob (plan gratuito).</li>
+    <li>Mostrar anuncios a través de Google AdMob, que financian el plan gratuito.</li>
+    <li>Con plan de pago: respaldar tus productos en la nube, permitirte recuperarlos en otro dispositivo y compartirlos con los usuarios que invites.</li>
+    <li>Con plan de pago: administrar el estado de tu suscripción (activa, renovación, expiración) para habilitar o deshabilitar las funciones del plan.</li>
+  </ul>
+  <h3>2.2 Finalidades voluntarias</h3>
+  <p>No son indispensables; puedes negarte a ellas sin perder el uso de la Aplicación:</p>
+  <ul>
+    <li>
+      <strong>Anuncios personalizados:</strong> se muestran solo con tu consentimiento
+      en el formulario de Google (UMP). Puedes negarte o retirar tu consentimiento en
+      Configuración → <em>Opciones de privacidad</em>; seguirás viendo anuncios no
+      personalizados.
+    </li>
+    <li>
+      <strong>Reconocimiento de voz en línea:</strong> es el modo predeterminado por su
+      mayor precisión. Puedes negarte cambiando a modo sin conexión en Configuración →
+      <em>Modo online de voz</em>.
+    </li>
   </ul>
 
   <!-- ═══════════════════════════════════════════════════ -->
@@ -165,17 +314,32 @@
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>.
     </li>
     <li>
+      <strong>Google LLC (Firebase — solo planes de pago):</strong> autenticación de tu
+      cuenta (Google Sign-In) y almacenamiento del respaldo de productos en la nube, conforme a la
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>.
+    </li>
+    <li>
+      <strong>Google LLC (Gemini API — solo planes de pago):</strong> procesa el texto
+      transcrito de los comandos que la Aplicación no pudo interpretar localmente (ver
+      sección 1), a través de nuestro servidor en Firebase, conforme a la
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>
+      y a los términos de la API de pago de Gemini.
+    </li>
+    <li>
+      <strong>RevenueCat (solo planes de pago):</strong> administración del estado de la
+      suscripción, conforme a la
+      <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">Política de Privacidad de RevenueCat</a>.
+    </li>
+    <li>
       <strong>Requerimiento legal:</strong> si la ley lo exige, podemos divulgar información
       a autoridades competentes.
     </li>
   </ul>
   <p>
-    Actualmente <strong>no utilizamos Firebase, RevenueCat ni ningún servicio de
-    analítica o telemetría</strong> en la versión publicada de la Aplicación —
-    ningún dato de productos, ventas o inventario sale de tu dispositivo por
-    estas vías. Si en el futuro agregamos sincronización en la nube o suscripciones
-    de pago que impliquen nuevos flujos de datos, actualizaremos esta política antes
-    de activarlos.
+    No utilizamos ningún servicio de <strong>analítica o telemetría</strong>.
+    Sin un plan de pago, ningún dato de productos, ventas o inventario sale de
+    tu dispositivo por las vías de Firebase o RevenueCat — esas integraciones
+    solo se activan al contratar una suscripción.
   </p>
 
   <!-- ═══════════════════════════════════════════════════ -->
@@ -194,7 +358,7 @@
       </tr>
       <tr>
         <td style="padding:.55rem .8rem"><code>INTERNET</code></td>
-        <td style="padding:.55rem .8rem">Mostrar anuncios AdMob y reconocimiento de voz en línea (modo default)</td>
+        <td style="padding:.55rem .8rem">Mostrar anuncios AdMob, reconocimiento de voz en línea (modo default) y, en planes de pago, la IA en la nube y el respaldo de tu cuenta</td>
       </tr>
       <tr style="background:#f0f4ff">
         <td style="padding:.55rem .8rem"><code>ACCESS_NETWORK_STATE</code></td>
@@ -211,6 +375,34 @@
     se eliminan. Adoptamos medidas técnicas razonables para proteger la información
     almacenada contra accesos no autorizados.
   </p>
+  <p>
+    <strong>Registros de seguridad y límites de uso:</strong> para detectar abusos
+    (por ejemplo, demasiadas peticiones seguidas) guardamos contadores temporales
+    por usuario y por dirección IP (esta última solo como una huella irreversible,
+    no la IP en claro) y registros de eventos de seguridad con tu identificador de
+    cuenta. <strong>Nunca</strong> incluyen el texto de tus comandos, tu inventario
+    ni tus ventas. Se conservan hasta 30 días y se eliminan automáticamente.
+  </p>
+  <p>
+    <strong>Cambio de proveedor de IA:</strong> el proveedor que procesa el texto
+    de los comandos (hoy Google Gemini) puede cambiar. Antes de usar uno que
+    procese datos fuera de Estados Unidos o la Unión Europea actualizaremos esta
+    política y te lo avisaremos.
+  </p>
+  <p>
+    <strong>Respaldo en la nube (planes de pago):</strong> los respaldos de
+    ventas se conservan 3 meses y se borran automáticamente después. Si tu
+    suscripción termina, el respaldo deja de actualizarse y <strong>todos tus
+    datos en la nube (productos, ventas cifradas, su clave de cifrado,
+    contadores de uso de IA e invitados) se borran automáticamente 90 días
+    después</strong>. No se borra tu cuenta ni la información de tu teléfono.
+    Si vuelves a contratar antes de esa fecha, se conservan; al reactivar
+    guardamos una copia temporal del catálogo que había en la nube, que se
+    borra junto con el resto si después vuelves a dejar de pagar. Puedes
+    solicitar la eliminación definitiva de tu cuenta y de todos tus datos en la
+    nube en cualquier momento escribiendo a
+    <a href="mailto:azcuedev@gmail.com">azcuedev@gmail.com</a>.
+  </p>
 
   <!-- ═══════════════════════════════════════════════════ -->
   <h2>6. Privacidad de menores</h2>
@@ -221,23 +413,67 @@
   </p>
 
   <!-- ═══════════════════════════════════════════════════ -->
-  <h2>7. Tus derechos (RGPD / CCPA)</h2>
-  <p>Dependiendo de tu ubicación, puedes tener los siguientes derechos:</p>
+  <h2>7. Tus derechos (LFPDPPP / RGPD / CCPA)</h2>
+  <h3>7.1 Derechos ARCO (México)</h3>
+  <p>
+    Conforme a la LFPDPPP, tienes derecho a <strong>Acceder</strong> a tus datos
+    personales, <strong>Rectificarlos</strong> si son inexactos, <strong>Cancelarlos</strong>
+    y <strong>Oponerte</strong> a su tratamiento para fines específicos, así como a
+    <strong>revocar tu consentimiento</strong> y a <strong>limitar el uso o divulgación</strong>
+    de tus datos.
+  </p>
+  <p>
+    Para ejercerlos, envía un correo a
+    <a href="mailto:azcuedev@gmail.com">azcuedev@gmail.com</a> con el asunto
+    "Derechos ARCO" que incluya:
+  </p>
+  <ul>
+    <li>Tu nombre y un medio para comunicarte la respuesta.</li>
+    <li>Un documento que acredite tu identidad o, en su caso, la de tu representante legal.</li>
+    <li>Una descripción clara de los datos y del derecho que quieres ejercer.</li>
+    <li>Cualquier dato o documento que ayude a localizar tu información.</li>
+  </ul>
+  <p>
+    Responderemos dentro de los plazos que establece la LFPDPPP. Ten en cuenta que los
+    datos de tu tienda (productos, precios, ventas) se guardan en tu dispositivo; si
+    tienes plan de pago, además en tu respaldo en la nube (las ventas, cifradas), que
+    se elimina al eliminar tu cuenta. Puedes consultarlos, corregirlos o eliminarlos
+    directamente desde la Aplicación o desinstalándola. Para los datos que tratan Google
+    (AdMob, reconocimiento de voz y Gemini), también puedes ejercer tus derechos
+    directamente ante ellos.
+  </p>
+  <p>
+    Si consideras que tu derecho a la protección de datos personales ha sido vulnerado,
+    puedes acudir a la autoridad competente en México, actualmente la Secretaría
+    Anticorrupción y Buen Gobierno.
+  </p>
+  <h3>7.2 Otros derechos y opciones</h3>
+  <p>Dependiendo de tu ubicación, también puedes tener los siguientes derechos:</p>
   <ul>
     <li><strong>Acceso:</strong> solicitar una copia de la información que tenemos sobre ti.</li>
     <li><strong>Rectificación:</strong> corregir datos inexactos.</li>
-    <li><strong>Eliminación:</strong> solicitar la eliminación de tus datos.</li>
-    <li><strong>Opt-out de anuncios personalizados:</strong> en Configuración de Android →
-        Google → Anuncios → Inhabilitar la personalización de anuncios.</li>
+    <li><strong>Eliminación:</strong> puedes eliminar tu cuenta y tus datos en la nube
+        directamente desde la Aplicación (Configuración → Cuenta → <em>Eliminar mi
+        cuenta</em>) o solicitándolo en
+        <a href="eliminar-cuenta.html">la página de eliminación de cuenta</a>. Los datos
+        guardados en tu teléfono se borran al desinstalar la Aplicación.</li>
+    <li><strong>Opt-out de anuncios personalizados:</strong> dentro de la Aplicación, en
+        Configuración → <em>Opciones de privacidad</em> (disponible cuando la ley de tu
+        región lo requiere), puedes revisar o retirar tu consentimiento de anuncios.
+        También puedes hacerlo en Configuración de Android → Google → Anuncios →
+        Inhabilitar la personalización de anuncios.</li>
   </ul>
   <p>Para ejercer cualquier derecho, contáctanos en <a href="mailto:azcuedev@gmail.com">azcuedev@gmail.com</a>.</p>
 
   <!-- ═══════════════════════════════════════════════════ -->
   <h2>8. Cambios a esta política</h2>
   <p>
-    Podemos actualizar esta Política de Privacidad ocasionalmente. Notificaremos
-    los cambios significativos actualizando la fecha de vigencia en esta página.
-    Te recomendamos revisarla periódicamente.
+    Podemos actualizar esta Política de Privacidad ocasionalmente. Comunicaremos los
+    cambios publicando la versión vigente en esta página, con su nueva fecha de
+    vigencia; siempre puedes consultarla desde la Aplicación en Configuración →
+    <em>Política de privacidad</em>. Si un cambio implica nuevos tratamientos de datos
+    que requieran tu consentimiento, te lo pediremos antes de aplicarlo. Te recomendamos
+    revisarla periódicamente.
   </p>
 
   <!-- ═══════════════════════════════════════════════════ -->
@@ -246,6 +482,7 @@
   <ul>
     <li><strong>Aplicación:</strong> POS Voz</li>
     <li><strong>Correo:</strong> <a href="mailto:azcuedev@gmail.com">azcuedev@gmail.com</a></li>
+    <li><strong>Responsable y domicilio:</strong> ver la sección "Responsable del tratamiento"</li>
     <li><strong>País:</strong> México</li>
   </ul>
 
